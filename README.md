@@ -17,3 +17,5 @@ brew install darkbros
 ```
 
 Works on macOS and Linux. Source: https://github.com/chowder4412/darkbros
+
+For Windows or a PyPI install, follow the [Darkbros pipx setup and troubleshooting guide](https://github.com/chowder4412/darkbros#install-the-terminal-command-from-pypi).
