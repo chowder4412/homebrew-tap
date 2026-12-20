@@ -1,0 +1,24 @@
+name: Verify public Homebrew install
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Formula/darkbros.rb"
+      - ".github/workflows/install.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install and test the public formula
+        run: |
+          brew install chowder4412/tap/darkbros
+          brew test chowder4412/tap/darkbros
+          darkbros --help
+          printf 'value = 42\n' > "$RUNNER_TEMP/clean.py"
+          darkbros --audit "$RUNNER_TEMP/clean.py"
